@@ -9,10 +9,7 @@
       "@/assets/*": [
         "./assets/*"
       ]
-    },
-    "types": [
-      "jest"
-    ]
+    }
   },
   "include": [
     "**/*.ts",
@@ -22,7 +19,6 @@
   ],
   "exclude": [
     "node_modules",
-    "example",
     "mock-api"
   ]
 }

@@ -13,15 +13,8 @@ type SessionContextValue = {
 
 const SessionContext = createContext<SessionContextValue | null>(null);
 
-export function SessionProvider({
-  children,
-  manager: injected,
-}: {
-  children: ReactNode;
-  /** Injected in tests; the app creates the real manager. */
-  manager?: SessionManager;
-}) {
-  const [manager] = useState(() => injected ?? createSessionManager());
+export function SessionProvider({ children }: { children: ReactNode }) {
+  const [manager] = useState(createSessionManager);
   const state = useSyncExternalStore(manager.subscribe, manager.getState, manager.getState);
   const isAuthenticated = state.status === 'authenticated';
 

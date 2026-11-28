@@ -9,7 +9,7 @@ import { SessionManager } from './session-manager';
 
 export * from './session-manager';
 
-/** Wires the session manager to the real API client and react-native-keychain store. */
+/** Wires the session manager to the real API client and expo-secure-store credential store. */
 export function createSessionManager(): SessionManager {
   const client = new ApiClient(apiConfig.baseUrl, undefined, apiConfig.requestTimeoutMs);
   return new SessionManager({

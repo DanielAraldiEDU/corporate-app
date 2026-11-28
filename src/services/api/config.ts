@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
-const DEFAULT_PORT = 3000;
+const DEFAULT_PORT = 3333;
 
 type ResolveInput = {
   /** EXPO_PUBLIC_API_URL — always wins when set. */
@@ -23,11 +23,17 @@ type ResolveInput = {
  * 3. Platform loopback fallback: Android emulators reach the host machine at 10.0.2.2,
  *    the iOS Simulator shares the host network so `localhost` works there only.
  */
-export function resolveApiBaseUrl({ envUrl, envPort, hostUri, platform }: ResolveInput): string {
+export function resolveApiBaseUrl({
+  envUrl,
+  envPort,
+  hostUri,
+  platform,
+}: ResolveInput): string {
   if (envUrl && envUrl.trim()) return envUrl.trim().replace(/\/+$/, '');
   const port = Number(envPort) || DEFAULT_PORT;
   const host = hostUri?.split(':')[0];
-  if (host && host !== 'localhost' && host !== '127.0.0.1') return `http://${host}:${port}`;
+  if (host && host !== 'localhost' && host !== '127.0.0.1')
+    return `http://${host}:${port}`;
   if (platform === 'android') return `http://10.0.2.2:${port}`;
   return `http://localhost:${port}`;
 }
@@ -42,7 +48,8 @@ export const apiConfig = {
   }),
   requestTimeoutMs: 10_000,
   /** How often the app checks in with the backend while in the foreground. */
-  checkInIntervalMs: (Number(process.env.EXPO_PUBLIC_CHECKIN_INTERVAL_SECONDS) || 30) * 1000,
+  checkInIntervalMs:
+    (Number(process.env.EXPO_PUBLIC_CHECKIN_INTERVAL_SECONDS) || 30) * 1000,
   /** Protected screens re-verify policy if the last sync is older than this. */
   policyMaxAgeMs: 15_000,
 } as const;

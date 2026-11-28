@@ -1,6 +1,5 @@
 /** Error codes the mock API returns that mean "this device may not access corporate data". */
 export const ACCESS_DENIED_CODES = ['DEVICE_REVOKED', 'DEVICE_NOT_ALLOWED', 'DEVICE_NOT_ENROLLED'] as const;
-export type AccessDeniedCode = (typeof ACCESS_DENIED_CODES)[number];
 
 export class ApiError extends Error {
   readonly status: number;

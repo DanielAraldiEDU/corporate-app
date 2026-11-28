@@ -121,5 +121,4 @@ export const Radius = {
 /** Minimum touch target (HIG 44pt / Material 48dp — use the larger). */
 export const MinTouchTarget = 48;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
