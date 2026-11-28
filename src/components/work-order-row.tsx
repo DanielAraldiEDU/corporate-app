@@ -20,26 +20,30 @@ export function WorkOrderRow({ order }: { order: WorkOrder }) {
       <Pressable
         testID={`work-order-${order.id}`}
         accessibilityRole="button"
-        accessibilityLabel={`${order.title}. ${order.customerName}. Priority ${priority.label}. Status ${status.label}.`}
-        style={({ pressed }) => [styles.row, pressed && { backgroundColor: theme.backgroundSelected }]}>
-        <View style={[styles.rail, { backgroundColor: rail }]} />
-        <View style={styles.body}>
-          <View style={styles.header}>
-            <ThemedText type="caption" themeColor="textSecondary">
-              {order.id.toUpperCase()} · {formatDateTime(order.scheduledFor)}
-            </ThemedText>
+        accessibilityLabel={`${order.title}. ${order.customerName}. Priority ${priority.label}. Status ${status.label}.`}>
+        {/* Style lives on an inner View: Link asChild flattens the Pressable's style, so a style function is lost. */}
+        {({ pressed }) => (
+          <View style={[styles.row, pressed && { backgroundColor: theme.backgroundSelected }]}>
+            <View style={[styles.rail, { backgroundColor: rail }]} />
+            <View style={styles.body}>
+              <View style={styles.header}>
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {order.id.toUpperCase()} · {formatDateTime(order.scheduledFor)}
+                </ThemedText>
+              </View>
+              <ThemedText type="headline" numberOfLines={2}>
+                {order.title}
+              </ThemedText>
+              <ThemedText type="small" themeColor="textSecondary" numberOfLines={1} style={styles.regular}>
+                {order.customerName} · {order.address}
+              </ThemedText>
+              <View style={styles.badges}>
+                <StatusBadge label={status.label} tone={status.tone} />
+                <StatusBadge label={priority.label} tone={priority.tone} dot={false} />
+              </View>
+            </View>
           </View>
-          <ThemedText type="headline" numberOfLines={2}>
-            {order.title}
-          </ThemedText>
-          <ThemedText type="small" themeColor="textSecondary" numberOfLines={1} style={styles.regular}>
-            {order.customerName} · {order.address}
-          </ThemedText>
-          <View style={styles.badges}>
-            <StatusBadge label={status.label} tone={status.tone} />
-            <StatusBadge label={priority.label} tone={priority.tone} dot={false} />
-          </View>
-        </View>
+        )}
       </Pressable>
     </Link>
   );
